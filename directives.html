@@ -1,0 +1,188 @@
+<div class="container">
+  <h1>Angular Directives Demo - Control Flow</h1>
+
+  <!-- Task 1: Static Note with if else -->
+  <section class="demo-section">
+    <h2>Task 1: Static Note with if else</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          @if(isStaticNoteVisible === true) {
+            <h3>This is a static note with true value!</h3>
+          } @else {
+            <h3>This static note has false value!</h3>
+          }
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 2: Show/Hide Note -->
+  <section class="demo-section">
+    <h2>Task 2: Show/Hide Note</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          @if(isNoteVisible === true) {
+            <p class="note-content">This is a note!</p>
+          }
+        </td>
+        <td>
+          <button class="btn btn-primary" (click)="showNote()">Show Note</button>
+        </td>
+        <td>
+          <button class="btn btn-secondary" (click)="hideNote()">Hide Note</button>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 3: Toggle Paragraph -->
+  <section class="demo-section">
+    <h2>Task 3: Toggle Paragraph Visibility</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          <button class="btn btn-primary" (click)="toggleNote()">
+            {{ isParagraphVisible ? 'Hide' : 'Show' }}
+          </button>
+        </td>
+        <td>
+          @if (isParagraphVisible) {
+            <p class="note-content">This is the paragraph content!</p>
+          }
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 4: Static Month Selection -->
+  <section class="demo-section">
+    <h2>Task 4: Static Month Selection (if else if)</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          <strong>Current Month (Static):</strong> {{ monthNameStatic }}
+        </td>
+        <td>
+          @if(monthNameStatic === 'Jan') {
+            <p>January</p>
+          } @else if(monthNameStatic === 'Feb') {
+            <p>February</p>
+          } @else if(monthNameStatic === 'Mar') {
+            <p>March</p>
+          } @else if(monthNameStatic === 'Apr') {
+            <p>April</p>
+          } @else if(monthNameStatic === 'May') {
+            <p>May</p>
+          } @else if(monthNameStatic === 'Jun') {
+            <p>June</p>
+          } @else if(monthNameStatic === 'Jul') {
+            <p>July</p>
+          } @else if(monthNameStatic === 'Aug') {
+            <p>August</p>
+          } @else if(monthNameStatic === 'Sep') {
+            <p>September</p>
+          } @else if(monthNameStatic === 'Oct') {
+            <p>October</p>
+          } @else if(monthNameStatic === 'Nov') {
+            <p>November</p>
+          } @else if(monthNameStatic === 'Dec') {
+            <p>December</p>
+          } @else {
+            <p>Wrong input!</p>
+          }
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 5: Dynamic Month Selection -->
+  <section class="demo-section">
+    <h2>Task 5: Dynamic Month Selection</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          <label>Enter Month (Jan, Feb, Mar):</label>
+          <input type="text" [(ngModel)]="monthNameDynamic" class="input-field" placeholder="Enter month abbreviation">
+        </td>
+        <td>
+          @if(monthNameDynamic === 'Jan') {
+            <p>January</p>
+          } @else if(monthNameDynamic === 'Feb') {
+            <p>February</p>
+          } @else if(monthNameDynamic === 'Mar') {
+            <p>March</p>
+          } @else if(monthNameDynamic === 'Apr') {
+            <p>April</p>
+          } @else if(monthNameDynamic === 'May') {
+            <p>May</p>
+          } @else if(monthNameDynamic === 'Jun') {
+            <p>June</p>
+          } @else if(monthNameDynamic === 'Jul') {
+            <p>July</p>
+          } @else if(monthNameDynamic === 'Aug') {
+            <p>August</p>
+          } @else if(monthNameDynamic === 'Sep') {
+            <p>September</p>
+          } @else if(monthNameDynamic === 'Oct') {
+            <p>October</p>
+          } @else if(monthNameDynamic === 'Nov') {
+            <p>November</p>
+          } @else if(monthNameDynamic === 'Dec') {
+            <p>December</p>
+          } @else {
+            <p>Wrong input!</p>
+          }
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 6: City List with for -->
+  <section class="demo-section">
+    <h2>Task 6: City List (for Loop)</h2>
+    <table class="demo-table">
+      <tr>
+        <td>
+          <ul class="city-list">
+            @for (item of cityList; track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Task 7: Student List with for and if -->
+  <section class="demo-section">
+    <h2>Task 7: Student List (for with if for Status)</h2>
+    <table class="demo-table student-table">
+      <thead>
+        <tr>
+          <th>Student No</th>
+          <th>Name</th>
+          <th>Course</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of studentList; track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td>{{ item.stud_name }}</td>
+            <td>{{ item.course }}</td>
+            <td>
+              @if (item.isActive === true) {
+                <span class="badge badge-active">Active</span>
+              } @else {
+                <span class="badge badge-inactive">Inactive</span>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+</div>

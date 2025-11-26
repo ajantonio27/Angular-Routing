@@ -1,0 +1,164 @@
+<div class="container">
+  <h1>Angular Data Binding Demo</h1>
+
+  <!-- Text Interpolation Section -->
+  <section class="demo-section">
+    <h2>1. Text Interpolation</h2>
+    <p>{{ message }}</p>
+    <p><strong>Current Count:</strong> {{ clickCount }}</p>
+  </section>
+
+  <!-- Property Binding Section -->
+  <section class="demo-section">
+    <h2>2. Property Binding</h2>
+    <img [src]="imageUrl" alt="Angular Logo" width="100">
+    <br><br>
+    <button [disabled]="isDisabled">Click Me</button>
+    <br><br>
+    <label>
+      <input type="checkbox" [(ngModel)]="isDisabled">
+      Toggle Button Disabled State
+    </label>
+  </section>
+
+  <!-- Style Binding Section -->
+  <section class="demo-section">
+    <h2>3. Style Binding</h2>
+    <p [style.color]="textColor" [style.fontSize.px]="fontSize">
+      This text has dynamic styling!
+    </p>
+    <div>
+      <label>Color:
+        <input type="text" [(ngModel)]="textColor" placeholder="Enter color">
+      </label>
+      <br>
+      <label>Font Size:
+        <input type="number" [(ngModel)]="fontSize" placeholder="Enter size">
+      </label>
+    </div>
+  </section>
+
+  <!-- Class Binding Section -->
+  <section class="demo-section">
+    <h2>4. Class Binding</h2>
+    <div [class.active]="isActive" [class.error]="hasError" class="status-box">
+      Status Box
+    </div>
+    <br>
+    <label>
+      <input type="checkbox" [(ngModel)]="isActive">
+      Toggle Active Class
+    </label>
+    <br>
+    <label>
+      <input type="checkbox" [(ngModel)]="hasError">
+      Toggle Error Class
+    </label>
+  </section>
+
+  <!-- Two-Way Data Binding Section -->
+  <section class="demo-section">
+    <h2>5. Two-Way Data Binding</h2>
+    <input type="text" [(ngModel)]="yourName" placeholder="Enter your name">
+    <p>Hello, {{ yourName || 'Guest' }}!</p>
+  </section>
+
+  <!-- Event Binding Section -->
+  <section class="demo-section">
+    <h2>6. Event Binding</h2>
+    <button (click)="handleClick()" class="event-button">
+      Click Me! (Clicked {{ clickCount }} times)
+    </button>
+  </section>
+
+  <!-- Structural Directives Section (Old vs New) -->
+  <section class="demo-section">
+    <h2>7. Structural Directives - Conditional Rendering</h2>
+    <label>
+      <input type="checkbox" [(ngModel)]="showContent">
+      Toggle Content Visibility
+    </label>
+    @if(showContent) {
+      <div class="example-box">
+        <p>✅ This content is visible when the checkbox is checked!</p>
+      </div>
+    }
+  </section>
+
+  <!-- List Rendering Section -->
+  <section class="demo-section">
+    <h2>8. List Rendering (for Loop)</h2>
+    <p>Displaying a list of items:</p>
+    <ul>
+      @for (item of items; track $index) {
+        <li>{{ item }}</li>
+      }
+    </ul>
+  </section>
+
+  <!-- Switch Case Section -->
+  <section class="demo-section">
+    <h2>9. Conditional Display (switch)</h2>
+    <label>
+      Select an option:
+      <select [(ngModel)]="selectedOption" style="padding: 8px; margin-left: 10px;">
+        <option value="option1">Option 1</option>
+        <option value="option2">Option 2</option>
+        <option value="option3">Option 3</option>
+      </select>
+    </label>
+    <div class="example-box" style="margin-top: 15px;">
+      @switch(selectedOption) {
+        @case ('option1') {
+          <p>You selected Option 1!</p>
+        }
+        @case ('option2') {
+          <p>You selected Option 2!</p>
+        }
+        @case ('option3') {
+          <p>You selected Option 3!</p>
+        }
+      }
+    </div>
+  </section>
+
+  <!-- Attribute Directives Section -->
+  <section class="demo-section">
+    <h2>10. Attribute Directives - ngClass</h2>
+    <label>
+      <input type="checkbox" [(ngModel)]="isHighlighted">
+      Apply Highlight Class
+    </label>
+    <div class="example-box" [ngClass]="{ 'highlighted': isHighlighted }" style="margin-top: 15px;">
+      <p>This box can be highlighted dynamically!</p>
+    </div>
+  </section>
+
+  <!-- ngStyle Section -->
+  <section class="demo-section">
+    <h2>11. Attribute Directives - ngStyle</h2>
+    <label>
+      Background Color:
+      <input type="color" [(ngModel)]="bgColor" style="margin-left: 10px; cursor: pointer;">
+    </label>
+    <div [ngStyle]="{ 'backgroundColor': bgColor, 'padding': '20px', 'borderRadius': '8px', 'marginTop': '15px' }">
+      <p style="color: white; font-weight: bold;">Dynamic background color applied!</p>
+    </div>
+  </section>
+
+  <!-- Two-Way Binding with Directives -->
+  <section class="demo-section">
+    <h2>12. Two-Way Data Binding with Conditional Display</h2>
+    <p>Combine two-way binding for interactive experiences.</p>
+    <label>
+      Enter your text:
+      <input type="text" [(ngModel)]="userInput" placeholder="Type something..." style="margin-left: 10px; padding: 8px; border: 2px solid #667eea; border-radius: 6px; width: 200px;">
+    </label>
+    @if(userInput) {
+      <div class="example-box" style="margin-top: 15px;">
+        <p><strong>You typed:</strong> {{ userInput }}</p>
+        <p><strong>Character count:</strong> {{ userInput.length }}</p>
+      </div>
+    }
+  </section>
+</div>
